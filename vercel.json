@@ -1,8 +1,0 @@
-{
-  "rewrites": [
-    {
-      "source": "/t/:id",
-      "destination": "https://script.google.com/macros/s/AKfycbx4GNKyOnl0eEthiwi7AiKGT1E5nq5BQzvwIKP8oo6M0QAOagNYY9U5sOMepWoKoNni/exec?id=:id"
-    }
-  ]
-}
