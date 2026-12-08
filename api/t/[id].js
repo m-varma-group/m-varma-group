@@ -1,7 +1,3 @@
-// Vercel serverless function: /api/t/<token>
-// Fetches the transmittal from the Apps Script web app and returns it under this domain.
-// The browser never redirects, so the address bar stays on the custom domain.
-// Set APPS_SCRIPT_URL in Vercel > Project > Settings > Environment Variables, for example:
 // https://script.google.com/macros/s/DEPLOYMENT_ID/exec
 //
 // IMPORTANT: the request uses &raw=1. Without it, Apps Script answers with Google's
@@ -26,8 +22,8 @@ function messagePage(text) {
   return (
     '<!DOCTYPE html><html><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<title>Submission</title><style>' + SHELL_CSS + '</style></head><body>' +
-    '<article class="sheet"><header class="sheet-head"><h1>SUBMISSION</h1></header>' +
+    '<title>Transmittal</title><link rel="icon" href="https://raw.githubusercontent.com/m-varma-group/logos/refs/heads/main/MVG.ico"><style>' + SHELL_CSS + '</style></head><body>' +
+    '<article class="sheet"><header class="sheet-head"><h1>TRANSMITTAL</h1></header>' +
     '<p class="missing">' + text + '</p></article></body></html>'
   );
 }
@@ -84,11 +80,11 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  // pageShell_ hardcodes <title>Submission</title>; put back the per-transmittal
-  // title the HtmlService wrapper used to set, e.g. "Submission TR07".
+  // pageShell_ sets <title>Transmittal</title>; put back the per-transmittal
+  // title, e.g. "Transmittal TR07".
   const page = payload.title && payload.title !== 'Transmittal'
     ? payload.html.replace(
-        '<title>Submission</title>',
+        '<title>Transmittal</title>',
         '<title>' + escapeHtml(payload.title) + '</title>'
       )
     : payload.html;
